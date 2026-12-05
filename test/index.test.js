@@ -43,6 +43,16 @@ module.exports = {
     table.toString().should.eql(expected.join("\n"));
   },
 
+  'test column alignments': function () {
+    var table = new Table({
+        colWidths: [7, 7, 7, 7]
+      , colAligns: ['left', 'center', 'middle', 'right']
+      , style: {border: []}
+    });
+    table.push(['x', 'x', 'x', 'x']);
+    table.toString().split('\n')[1].should.eql('│ x     │   x   │   x   │     x │');
+  },
+
   'test width property': function (){
     var table = new Table({
         head: ['Cool'],
