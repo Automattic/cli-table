@@ -43,6 +43,16 @@ module.exports = {
     table.toString().should.eql(expected.join("\n"));
   },
 
+  'test undefined head behaves like an omitted head': function (){
+    var table = new Table({ head: undefined })
+      , expected = new Table();
+
+    table.toString().should.eql('');
+    table.push(['one', 'two']);
+    expected.push(['one', 'two']);
+    table.toString().should.eql(expected.toString());
+  },
+
   'test width property': function (){
     var table = new Table({
         head: ['Cool'],
